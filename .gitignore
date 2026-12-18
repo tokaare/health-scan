@@ -1,0 +1,8 @@
+# Plaintext health data and design references never leave this machine.
+data/results.json
+reference/
+HANDOVER.md
+STYLE_GUIDE.md
+
+.DS_Store
+node_modules/

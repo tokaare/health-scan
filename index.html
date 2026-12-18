@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="is-locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="December 2026 lab results, presented as a personal health dashboard.">
+<title>December health scan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="src/tokens.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="ambient ambient--1" aria-hidden="true"></div>
+  <div class="ambient ambient--2" aria-hidden="true"></div>
+  <div class="ambient ambient--3" aria-hidden="true"></div>
+
+  <!-- Boot / access screen: same ground and glows, no content. Removed on unlock. -->
+  <div class="boot" id="boot" role="dialog" aria-modal="true" aria-labelledby="boot-title">
+    <div class="boot__scanlines" aria-hidden="true"></div>
+    <div class="boot__beam" aria-hidden="true"></div>
+    <div class="boot__hud" aria-hidden="true">
+      <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
+      <span class="corner corner--bl"></span><span class="corner corner--br"></span>
+      <span class="hud hud--tl">MEDBAY // SECURE TERMINAL</span>
+      <span class="hud hud--tr" id="boot-clock"></span>
+      <span class="hud hud--bl">NODE TLN-01 · LAB LINK</span>
+      <span class="hud hud--br">LINK STABLE · AES-512</span>
+    </div>
+
+    <div class="boot__panel" id="boot-panel">
+      <div class="boot__head">
+        <span id="boot-title">MEDBAY OS 4.12 · DIAGNOSTIC BOOT</span>
+        <span class="boot__status" id="boot-status">BOOTING</span>
+      </div>
+      <ol class="boot__log" id="boot-log" aria-hidden="true"></ol>
+      <div class="boot__progress" aria-hidden="true">
+        <div class="boot__bar"><span id="boot-bar"></span></div>
+        <span id="boot-pct">000%</span>
+      </div>
+      <form class="boot__auth" id="boot-auth" hidden>
+        <p class="boot__auth-title">AUTHORIZATION REQUIRED</p>
+        <label class="boot__field">
+          <span class="boot__prompt">ACCESS KEY ›</span>
+          <span class="boot__mask" id="boot-mask" aria-hidden="true"></span>
+          <span class="boot__caret" aria-hidden="true"></span>
+          <input class="boot__input" id="boot-key" type="password" name="access-key"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32">
+        </label>
+        <p class="boot__msg" id="boot-msg" role="status" aria-live="assertive"></p>
+        <p class="boot__hint">Press Enter to authenticate</p>
+      </form>
+    </div>
+    <p class="boot__skip" id="boot-skip">PRESS ANY KEY TO SKIP</p>
+  </div>
+  <script>
+    // Modules don't run from file://, so the boot log would sit empty. Say why.
+    if (location.protocol === 'file:') {
+      document.getElementById('boot-log').innerHTML =
+        '<li class="boot__line"><span class="boot__txt">Local file mode detected · serve this folder over HTTP (python3 -m http.server)</span><span class="boot__lead"></span><span class="boot__res boot__res--action">HALT</span></li>';
+      document.getElementById('boot-status').textContent = 'HALTED';
+      document.getElementById('boot-skip').hidden = true;
+    }
+  </script>
+
+  <main class="container" id="app" tabindex="-1" inert>
+    <section class="hero" aria-label="Overview">
+      <div class="bay">
+        <canvas class="bay__canvas" id="scan" role="img" aria-label="Animated full-body scan"></canvas>
+        <div class="bay__label">FULL-BODY SCAN</div>
+        <div class="bay__callouts" id="callouts"></div>
+        <div class="bay__footer"><span id="bay-count">43 MARKERS</span><span class="bay__complete">COMPLETE</span></div>
+      </div>
+
+      <div class="hero__main">
+        <header class="masthead">
+          <div class="masthead__titles">
+            <div class="eyebrow">DECEMBER 2026 · SYNLAB TALLINN</div>
+            <h1>Health scan</h1>
+            <p class="masthead__sub" id="subtitle"></p>
+          </div>
+          <div class="masthead__meta mono">
+            <div id="orders"></div>
+            <div id="draws"></div>
+          </div>
+        </header>
+
+        <div class="cards">
+          <section class="card card--priorities" aria-labelledby="prio-label">
+            <div class="card__label card__label--watch" id="prio-label">PRIORITIES</div>
+            <ul class="priorities" id="priorities"></ul>
+          </section>
+          <section class="card card--verdict" aria-labelledby="verdict-label">
+            <div class="card__label card__label--good" id="verdict-label">GUT VERDICT</div>
+            <p class="verdict__title" id="verdict-title"></p>
+            <p class="verdict__text" id="verdict-text"></p>
+            <p class="verdict__text verdict__next"><span class="verdict__next-label">Next:</span> <span id="verdict-next"></span></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar-sentinel" id="toolbar-sentinel" aria-hidden="true"></div>
+    <div class="toolbar" id="toolbar">
+      <div class="tiles" role="group" aria-label="Filter results" id="tiles"></div>
+      <div class="legend">
+        <span aria-live="polite">Showing <span class="legend__filter" id="filter-label">all 43 markers</span></span>
+        <span class="legend__item"><span class="legend__band" aria-hidden="true"></span>Normal range</span>
+        <span class="legend__item"><span class="legend__dot" aria-hidden="true"></span>Your result</span>
+      </div>
+    </div>
+
+    <div class="groups" id="groups"></div>
+
+    <footer class="footnote" id="footnote"></footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Glass Medbay — design tokens. Fonts: Sora (300/400/600) + JetBrains Mono (400/500) from Google Fonts. */
+:root {
+  /* Ground */
+  --bg: #060a1c;
+  --glow-blue: rgba(70, 120, 255, 0.17);    /* ambient blob, blur 120px */
+  --glow-violet: rgba(150, 90, 255, 0.13);  /* ambient blob, blur 130px */
+  --glow-soft: rgba(80, 150, 255, 0.09);    /* ambient blob, blur 140px */
+
+  /* Text */
+  --text-strong: #f4f6ff;   /* headings, marker names, values */
+  --text: #e3e8ff;          /* default */
+  --text-2: #b8c1e6;        /* body copy in cards */
+  --text-muted: #9aa3c8;    /* explanations, meta, table headers */
+  --accent: #9fb4ff;        /* small caps labels, links */
+
+  /* Status (text colour / tint rgb for backgrounds, borders, glows) */
+  --good: #9fd0ff;    --good-rgb: 110, 170, 255;
+  --watch: #ffd593;   --watch-rgb: 255, 182, 72;
+  --action: #ffa69b;  --action-rgb: 255, 107, 94;
+
+  /* Range bar */
+  --range-from: #6fd8ff;
+  --range-to: #9a7bff;
+  --range-glow: rgba(130, 150, 255, 0.8);
+  --track: rgba(255, 255, 255, 0.10);
+
+  /* Glass surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-strong: rgba(255, 255, 255, 0.12);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --glass-blur: blur(14px);
+  --hairline: rgba(255, 255, 255, 0.07);
+
+  /* Radii */
+  --r-bay: 26px;
+  --r-section: 24px;
+  --r-card: 22px;
+  --r-tile: 20px;
+  --r-pill: 999px;
+
+  /* Type */
+  --font-sans: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layout */
+  --container: 1320px;
+  --gap-section: 28px;
+}
